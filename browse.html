@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Browse Inventory | Gupta Enterprises</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="cars.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#0051d5",
+                        "tertiary-container": "#341100",
+                        "on-surface-variant": "#45464d",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "surface": "#f8f9ff",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#d95f00",
+                        "on-secondary-container": "#fefcff",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-container": "#7c839b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "outline": "#76777d",
+                        "inverse-surface": "#213145",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#bec6e0",
+                        "on-surface": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#00174b",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "margin-desktop": "48px",
+                        "xs": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .scroll-animate {
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .car-card-hover {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .car-card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .range-slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #ffffff;
+            border: 2px solid #0051d5;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease;
+        }
+        .range-slider-thumb::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-container-lowest docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none h-20">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto h-full">
+<div class="flex items-center gap-lg">
+<a href="index.html" class="text-headline-md font-headline-md font-bold text-primary dark:text-on-surface hover:opacity-90">Gupta Enterprises</a>
+<div class="hidden md:flex gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="browse.html">Browse Cars</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="exchange.html">Exchange Your Car</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Special Offers</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contact</a>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button onclick="window.location.href='exchange.html'" class="bg-secondary text-white px-md py-xs rounded-lg font-label-md text-label-md shadow-sm hover:opacity-90 transition-all active:scale-95">Value Your Trade-In</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Search & Results Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg scroll-animate">
+<div>
+<nav class="flex text-caption text-on-surface-variant mb-xs gap-xs">
+<a class="hover:text-secondary" href="index.html">Home</a>
+<span class="">/</span>
+<span class="text-on-surface font-bold">Inventory</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-primary">Browse Available Cars</h1>
+<p class="text-on-surface-variant font-body-md mt-base">Showing 24 Premium Vehicles</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="text-label-md font-label-md text-on-surface-variant">Sort By:</span>
+<div class="relative">
+<select class="appearance-none bg-white border border-outline-variant rounded-lg px-md py-xs pr-lg font-label-md text-label-md focus:ring-2 focus:ring-secondary focus:border-secondary outline-none cursor-pointer">
+<option>Newest First</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Kms: Low to High</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-lg">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-72 flex-shrink-0 scroll-animate">
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant p-md lg:sticky lg:top-28">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-label-md text-label-md text-primary">Filter Results</h2>
+<button class="text-caption text-secondary font-bold hover:underline">Clear All</button>
+</div>
+<!-- Price Range -->
+<div class="mb-lg">
+<label class="block font-label-md text-label-md mb-md">Price Range (Max: <span id="price-display">₹150 Lakh</span>)</label>
+<div class="px-xs">
+<input id="price-range" class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary range-slider-thumb" max="150" min="2" step="1" value="150" type="range"/>
+<div class="flex justify-between mt-sm text-caption text-on-surface-variant font-bold">
+<span class="">₹2 Lakh</span>
+<span class="">₹150 Lakh</span>
+</div>
+</div>
+</div>
+<!-- Body Style -->
+<div class="mb-lg">
+<label class="block font-label-md text-label-md mb-sm">Body Style</label>
+<div class="grid grid-cols-2 gap-xs">
+<label class="flex items-center gap-xs p-xs border rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border-secondary bg-surface-container-low" id="style-label-sedan">
+<input id="style-sedan" value="Sedan" checked="" class="filter-body-style hidden" type="checkbox" onchange="toggleCheckboxStyle('sedan')"/>
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<span class="text-caption">Sedan</span>
+</label>
+<label class="flex items-center gap-xs p-xs border rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border-secondary bg-surface-container-low" id="style-label-suv">
+<input id="style-suv" value="SUV" checked="" class="filter-body-style hidden" type="checkbox" onchange="toggleCheckboxStyle('suv')"/>
+<span class="material-symbols-outlined text-[20px]">csv</span>
+<span class="text-caption">SUV</span>
+</label>
+<label class="flex items-center gap-xs p-xs border rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border-outline-variant" id="style-label-hatchback">
+<input id="style-hatchback" value="Hatchback" class="filter-body-style hidden" type="checkbox" onchange="toggleCheckboxStyle('hatchback')"/>
+<span class="material-symbols-outlined text-[20px]">minor_crash</span>
+<span class="text-caption">Hatchback</span>
+</label>
+<label class="flex items-center gap-xs p-xs border rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors border-outline-variant" id="style-label-muv">
+<input id="style-muv" value="MUV" class="filter-body-style hidden" type="checkbox" onchange="toggleCheckboxStyle('muv')"/>
+<span class="material-symbols-outlined text-[20px]">airport_shuttle</span>
+<span class="text-caption">MUV</span>
+</label>
+</div>
+</div>
+<!-- Transmission -->
+<div class="mb-lg">
+<label class="block font-label-md text-label-md mb-sm">Transmission</label>
+<div class="flex flex-wrap gap-xs">
+<button id="trans-auto" onclick="toggleTransmission('Automatic')" class="filter-trans-btn px-md py-xs rounded-full border text-caption font-bold bg-secondary text-white border-secondary">Automatic</button>
+<button id="trans-manual" onclick="toggleTransmission('Manual')" class="filter-trans-btn px-md py-xs rounded-full border text-caption font-bold border-outline-variant hover:border-secondary transition-colors">Manual</button>
+</div>
+</div>
+<!-- Fuel Type -->
+<div class="mb-lg">
+<label class="block font-label-md text-label-md mb-sm">Fuel Type</label>
+<div class="space-y-xs">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input id="fuel-petrol" value="Petrol" checked="" class="filter-fuel w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Petrol</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input id="fuel-diesel" value="Diesel" checked="" class="filter-fuel w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Diesel</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input id="fuel-cng" value="CNG" checked="" class="filter-fuel w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">CNG</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input id="fuel-electric" value="Electric" checked="" class="filter-fuel w-4 h-4 rounded border-outline text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Electric</span>
+</label>
+</div>
+</div>
+<!-- Year -->
+<div>
+<label class="block font-label-md text-label-md mb-sm">Model Year</label>
+<select id="filter-year" class="w-full bg-white border border-outline-variant rounded-lg px-md py-xs font-label-md text-label-md outline-none focus:ring-2 focus:ring-secondary">
+<option value="all">All Years</option>
+<option value="2021-2024">2021 - 2024</option>
+<option value="2017-2020">2017 - 2020</option>
+<option value="before-2017">Before 2017</option>
+</select>
+</div>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1 min-w-0 scroll-animate">
+<div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+    <!-- Rendered dynamically by script -->
+</div>
+
+<script>
+const allCars = [
+    {
+        name: "2023 Mahindra XUV700",
+        price: 21.45,
+        priceText: "₹21.45 Lakh",
+        fuel: "Diesel",
+        km: 15000,
+        kmText: "15k km",
+        color: "Midnight Black",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2023,
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDLChLEzc-Ao6LwbGhzQFp3Kf1TbSsOrX-XxG7ffm1yZoLpapto_wMOU8cUjOknLE4DBbZlRgweFv4Ek0NuMdO5qTPzFgslJz-z4wnXWPrPeLhhw4u5T4kjqv6vUvNvrHz75ZynJGj-diVd2OVsxjg2C20txBIyXQLQrB3VmgegDtOuHrdxScKHOdEfMgdbsWrx4jemjr3Datahq0KZLhIVH90pVT8PusU3RPU0a0Mr1I0C35dZIoI-pETf6fywgC3D6-Eq0-VBw38",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "2022 Tata Safari",
+        price: 19.20,
+        priceText: "₹19.20 Lakh",
+        fuel: "Diesel",
+        km: 22000,
+        kmText: "22k km",
+        color: "Tropical Mist",
+        transmission: "Manual",
+        bodyStyle: "SUV",
+        year: 2022,
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBAGFXm5FYfyI55VOIrhVbt0ncr2xGFr3egGJTiopL6-JwdKkJdX9_vsqu-poCc_CJE9SUK2cJgb8CwEonMq6tFrAbLoTNbnwUuKLCywDsMq_ikwiJDMv4CEAzKFTd0DuO4exHPYmHo3r9mOZ8kBvCDzmM5QbdxvsW6FI-uSjAQbfZwL7uYDZH2auTTJoBAceF6Jv6Vcdh-A5CAfYUS4pYKdS8iutDLpOiIhYi46Xit11hFB1kx7Av-4FlFojWwzW21-MFGLEYCCU",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "2024 Hyundai Creta",
+        price: 16.75,
+        priceText: "₹16.75 Lakh",
+        fuel: "Petrol",
+        km: 5000,
+        kmText: "5k km",
+        color: "Polar White",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2024,
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuB6gTZ_6H69hIzsliKPHNK6CLGgl8EAjUJtSE2KsB409BKy-zqoD7quBgQ7R81gSwvOk458gRmENvFOJW0XScIh0zE4yPBmYsSSJv9mdDJSHDhVuo_VvElTUn-0_wGQCXpho3Wcdj5l1rnh_VPJUUNDTk2NhFqj6VwirdpnVzXI-1SjwFq_I-3mR2osyFsBTBlIhlnBDgv7YgJsMPkzmHXroYi4Ggc18EhAVFC48JNLHFzjsrZGpVVBiv84TZfnhF7nKbWOkbP0-zI",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "2022 BMW M3 Competition",
+        price: 145.0,
+        priceText: "₹1.45 Crore",
+        fuel: "Petrol",
+        km: 12450,
+        kmText: "12.4k km",
+        color: "Isle of Man Green",
+        transmission: "Automatic",
+        bodyStyle: "Sedan",
+        year: 2022,
+        img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDt3USmvTM6IjsOle3xIOCwfdT4J4jERzHPpJItyCsoqe2PoTu0mwuKxhPH5DMH_KFWWLEZWem5m7EBDkCp0VAO7QoaZwUgVucwTlDx2JJhn-ogILELiKhjPetoQurVfAwJJ0R_b-NtVkLR--VuNv-dAUA991-0b7AihR_OWkkvZBfgWtZ5kbGj-jO7MLLr-hXC09OrgwqOf_mlxSaJbBqW291NQg5Xm3CJ8EBMnI-4rOmYpKJY8UrIljll1CwsKp9dJTJrz_lz0Ik",
+        url: "bmw-m3.html",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Kia Seltos HTX",
+        price: 14.90,
+        priceText: "₹14.90 Lakh",
+        fuel: "Petrol",
+        km: 12000,
+        kmText: "12k km",
+        color: "Gravity Grey",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2023,
+        img: "https://images.unsplash.com/photo-1634620025091-611956555191?q=80&w=2070&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Toyota Fortuner",
+        price: 38.50,
+        priceText: "₹38.50 Lakh",
+        fuel: "Diesel",
+        km: 45000,
+        kmText: "45k km",
+        color: "Phantom Brown",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2022,
+        img: "https://images.unsplash.com/photo-1606016159991-fed44294e807?q=80&w=2070&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Maruti Suzuki Grand Vitara",
+        price: 17.30,
+        priceText: "₹17.30 Lakh",
+        fuel: "CNG",
+        km: 8000,
+        kmText: "8k km",
+        color: "Celestial Blue",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2023,
+        img: "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?q=80&w=2071&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Tata Nexon EV",
+        price: 16.25,
+        priceText: "₹16.25 Lakh",
+        fuel: "Electric",
+        km: 10000,
+        kmText: "10k km",
+        color: "Teal Blue",
+        transmission: "Automatic",
+        bodyStyle: "SUV",
+        year: 2024,
+        img: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?q=80&w=2131&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Honda City 5th Gen",
+        price: 12.80,
+        priceText: "₹12.80 Lakh",
+        fuel: "Petrol",
+        km: 28000,
+        kmText: "28k km",
+        color: "Radiant Red",
+        transmission: "Manual",
+        bodyStyle: "Sedan",
+        year: 2022,
+        img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=2070&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    },
+    {
+        name: "Skoda Kushaq Style",
+        price: 15.45,
+        priceText: "₹15.45 Lakh",
+        fuel: "Petrol",
+        km: 14000,
+        kmText: "14k km",
+        color: "Honey Orange",
+        transmission: "Manual",
+        bodyStyle: "SUV",
+        year: 2023,
+        img: "https://images.unsplash.com/photo-1541348263662-e0c86433ac10?q=80&w=2070&auto=format&fit=crop",
+        url: "#",
+        badge: "Save with Exchange"
+    }
+];
+
+const getCarId = (name) => {
+    if (name.includes("XUV700")) return "mahindra-xuv700-2023";
+    if (name.includes("Safari")) return "tata-safari-2022";
+    if (name.includes("Creta")) return "hyundai-creta-2024";
+    if (name.includes("M3")) return "bmw-m3-2022";
+    if (name.includes("Seltos")) return "kia-seltos-2023";
+    if (name.includes("Fortuner")) return "toyota-fortuner-2022";
+    if (name.includes("Grand Vitara") || name.includes("Vitara")) return "maruti-vitara-2023";
+    if (name.includes("Nexon")) return "tata-nexon-2024";
+    if (name.includes("City")) return "honda-city-2022";
+    if (name.includes("Kushaq")) return "skoda-kushaq-2023";
+    return "bmw-m3-2022";
+};
+
+// Active Filters
+let selectedBodyStyles = ["Sedan", "SUV"];
+let activeTransmissions = ["Automatic", "Manual"];
+let selectedFuels = ["Petrol", "Diesel", "CNG", "Electric"];
+let maxPrice = 150;
+let selectedYearRange = "all";
+let sortBy = "Newest First";
+
+// Update Checkbox Visual Styles (since they are custom styled tags)
+function toggleCheckboxStyle(style) {
+    const checkbox = document.getElementById(`style-${style}`);
+    const label = document.getElementById(`style-label-${style}`);
+    if (checkbox.checked) {
+        label.classList.remove('border-outline-variant');
+        label.classList.add('border-secondary', 'bg-surface-container-low');
+    } else {
+        label.classList.remove('border-secondary', 'bg-surface-container-low');
+        label.classList.add('border-outline-variant');
+    }
+    updateFilters();
+}
+
+// Toggle Transmission Filters
+function toggleTransmission(trans) {
+    const btnAuto = document.getElementById('trans-auto');
+    const btnManual = document.getElementById('trans-manual');
+    
+    if (activeTransmissions.includes(trans)) {
+        if (activeTransmissions.length > 1) {
+            activeTransmissions = activeTransmissions.filter(t => t !== trans);
+        }
+    } else {
+        activeTransmissions.push(trans);
+    }
+
+    // Update button visual states
+    [
+        { btn: btnAuto, val: 'Automatic' },
+        { btn: btnManual, val: 'Manual' }
+    ].forEach(item => {
+        if (activeTransmissions.includes(item.val)) {
+            item.btn.className = "filter-trans-btn px-md py-xs rounded-full border text-caption font-bold bg-secondary text-white border-secondary";
+        } else {
+            item.btn.className = "filter-trans-btn px-md py-xs rounded-full border text-caption font-bold border-outline-variant hover:border-secondary transition-colors";
+        }
+    });
+
+    updateFilters();
+}
+
+// Update Filters State and Render
+function updateFilters() {
+    // 1. Body styles
+    selectedBodyStyles = [];
+    document.querySelectorAll('.filter-body-style:checked').forEach(el => {
+        selectedBodyStyles.push(el.value);
+    });
+
+    // 2. Fuel Types
+    selectedFuels = [];
+    document.querySelectorAll('.filter-fuel:checked').forEach(el => {
+        selectedFuels.push(el.value);
+    });
+
+    // 3. Price
+    const priceSlider = document.getElementById('price-range');
+    maxPrice = parseInt(priceSlider.value);
+    document.getElementById('price-display').textContent = `₹${maxPrice} Lakh`;
+
+    // 4. Year
+    selectedYearRange = document.getElementById('filter-year').value;
+
+    // 5. Sort By
+    const sortEl = document.querySelector('select:not(#filter-year)');
+    if (sortEl) sortBy = sortEl.value;
+
+    renderCars();
+}
+
+// Main Render Function
+function renderCars() {
+    const container = document.getElementById('cars-grid');
+    if (!container) return;
+
+    // Filter
+    let filtered = allCars.filter(car => {
+        // Price limit
+        if (car.price > maxPrice) return false;
+        
+        // Body Style
+        if (selectedBodyStyles.length > 0 && !selectedBodyStyles.includes(car.bodyStyle)) return false;
+        
+        // Transmission
+        if (activeTransmissions.length > 0 && !activeTransmissions.includes(car.transmission)) return false;
+        
+        // Fuel
+        if (selectedFuels.length > 0 && !selectedFuels.includes(car.fuel)) return false;
+        
+        // Model Year Range
+        if (selectedYearRange !== 'all') {
+            if (selectedYearRange === '2021-2024') {
+                if (car.year < 2021 || car.year > 2024) return false;
+            } else if (selectedYearRange === '2017-2020') {
+                if (car.year < 2017 || car.year > 2020) return false;
+            } else if (selectedYearRange === 'before-2017') {
+                if (car.year >= 2017) return false;
+            }
+        }
+        
+        return true;
+    });
+
+    // Sort
+    if (sortBy === 'Price: Low to High') {
+        filtered.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'Price: High to Low') {
+        filtered.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'Kms: Low to High') {
+        filtered.sort((a, b) => a.km - b.km);
+    } else { // Newest First / Default
+        filtered.sort((a, b) => b.year - a.year);
+    }
+
+    // Update Heading Counter
+    const countEl = document.querySelector('main h1 + p');
+    if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} Premium Vehicles`;
+    }
+
+    // Render HTML
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="col-span-full py-xl text-center">
+                <span class="material-symbols-outlined text-outline text-[64px] mb-md">directions_car_ad</span>
+                <h3 class="font-headline-md text-on-surface mb-xs">No Vehicles Match Your Search</h3>
+                <p class="text-on-surface-variant">Try adjusting or clearing your filters to see more results.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map(car => {
+        const carId = getCarId(car.name);
+        const detailUrl = `details.html?id=${carId}`;
+        return `
+        <div onclick="if(event.target.tagName !== 'BUTTON' && event.target.tagName !== 'SPAN') window.location.href='${detailUrl}'" class="group bg-white rounded-xl border border-outline-variant overflow-hidden car-card-hover shadow-sm cursor-pointer hover:border-secondary transition-all">
+            <div class="relative h-48 overflow-hidden">
+                <img src="${car.img}" 
+                     alt="${car.name}"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                ${car.badge ? `<div class="absolute top-sm left-sm bg-[#ff6d00] text-white text-[11px] font-bold px-md py-1.5 rounded-sm shadow-md uppercase tracking-wider ring-1 ring-white/20">${car.badge}</div>` : ''}
+                <button onclick="toggleFavorite(event, '${car.name}')" class="absolute top-sm right-sm bg-white/80 backdrop-blur-md p-xs rounded-full text-on-surface-variant hover:text-error transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">favorite</span>
+                </button>
+            </div>
+            <div class="p-md">
+                <div class="flex justify-between items-start mb-xs">
+                    <h3 class="font-headline-md text-body-lg font-bold text-primary">${car.name}</h3>
+                    <span class="text-secondary font-bold text-body-lg">${car.priceText}</span>
+                </div>
+                <p class="text-caption text-on-surface-variant mb-md">Certified • Reg Year: ${car.year} • ${car.color}</p>
+                <div class="grid grid-cols-3 gap-xs mb-md py-sm border-y border-surface-container">
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="material-symbols-outlined text-on-primary-container text-[18px]">settings</span>
+                        <span class="text-[10px] font-bold uppercase text-on-surface-variant">${car.transmission === 'Automatic' ? 'Auto' : 'Manual'}</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 border-x border-surface-container">
+                        <span class="material-symbols-outlined text-on-primary-container text-[18px]">speed</span>
+                        <span class="text-[10px] font-bold uppercase text-on-surface-variant">${car.kmText}</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="material-symbols-outlined text-on-primary-container text-[18px]">palette</span>
+                        <span class="text-[10px] font-bold uppercase text-on-surface-variant">${car.color.split(' ')[0]}</span>
+                    </div>
+                </div>
+                <button onclick="window.location.href='${detailUrl}'" class="w-full bg-secondary text-white py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-all flex items-center justify-center gap-xs shadow-sm">
+                    View Details
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    `; }).join('');
+}
+
+// Favorite toggle interaction
+function toggleFavorite(event, carName) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (icon.style.fontVariationSettings.includes("'FILL' 1")) {
+        icon.style.fontVariationSettings = "'FILL' 0, 'wght' 400";
+        icon.classList.remove('text-error');
+        alert(`${carName} removed from saved list.`);
+    } else {
+        icon.style.fontVariationSettings = "'FILL' 1, 'wght' 400";
+        icon.classList.add('text-error');
+        alert(`${carName} added to saved list!`);
+    }
+}
+
+// Clear All Filters
+function clearFilters() {
+    // Reset range
+    document.getElementById('price-range').value = 150;
+    
+    // Reset body style
+    document.querySelectorAll('.filter-body-style').forEach(el => {
+        el.checked = (el.value === 'Sedan' || el.value === 'SUV');
+        toggleCheckboxStyle(el.value.toLowerCase());
+    });
+    
+    // Reset transmission
+    activeTransmissions = ["Automatic", "Manual"];
+    document.querySelectorAll('.filter-trans-btn').forEach(btn => {
+        btn.className = "filter-trans-btn px-md py-xs rounded-full border text-caption font-bold bg-secondary text-white border-secondary";
+    });
+
+    // Reset fuel types
+    document.querySelectorAll('.filter-fuel').forEach(el => {
+        el.checked = true;
+    });
+
+    // Reset year
+    document.getElementById('filter-year').value = "all";
+
+    updateFilters();
+}
+
+// Event Listeners setup on window load
+window.addEventListener('DOMContentLoaded', () => {
+    // Price Slider
+    const range = document.getElementById('price-range');
+    range.addEventListener('input', updateFilters);
+
+    // Fuel checkboxes
+    document.querySelectorAll('.filter-fuel').forEach(el => {
+        el.addEventListener('change', updateFilters);
+    });
+
+    // Year select
+    document.getElementById('filter-year').addEventListener('change', updateFilters);
+
+    // Sort By dropdown
+    const sortDropdown = document.querySelector('select:not(#filter-year)');
+    if (sortDropdown) {
+        sortDropdown.id = "sort-by";
+        sortDropdown.addEventListener('change', updateFilters);
+    }
+
+    // Clear filters button
+    const clearBtn = document.querySelector('button.text-secondary.hover\\:underline');
+    if (clearBtn) {
+        clearBtn.id = "clear-filters";
+        clearBtn.addEventListener('click', clearFilters);
+    }
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('opacity-0', 'translate-y-8');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+            }
+        });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.scroll-animate').forEach(el => {
+        el.classList.add('opacity-0', 'translate-y-8');
+        observer.observe(el);
+    });
+
+    // Initial render
+    renderCars();
+});
+</script>
+<!-- Pagination -->
+<div class="mt-xl flex flex-col md:flex-row items-center justify-between gap-md py-lg border-t border-outline-variant">
+<span class="text-caption text-on-surface-variant font-bold uppercase tracking-widest">Page 1 of 8</span>
+<div class="flex items-center gap-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-secondary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-bold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-bold">3</button>
+<span class="px-xs text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-bold">8</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<button class="text-label-md font-label-md text-secondary hover:underline transition-all">Show All Results</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-surface-container-lowest border-t border-outline-variant w-full mt-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-margin-mobile md:px-margin-desktop py-xl max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<span class="text-headline-md font-headline-md text-on-primary-container font-bold mb-md block">Gupta Enterprises</span>
+<p class="text-on-primary-container/70 text-body-md mb-md">Your trusted local partner for premium pre-owned cars and instant exchange in New Delhi. Every vehicle undergoes a 200-point inspection.</p>
+<div class="flex gap-sm">
+<a class="w-8 h-8 rounded-full bg-on-primary-container/10 flex items-center justify-center text-on-primary-container hover:bg-secondary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">share</span></a>
+<a class="w-8 h-8 rounded-full bg-on-primary-container/10 flex items-center justify-center text-on-primary-container hover:bg-secondary transition-all" href="#"><span class="material-symbols-outlined text-[18px]">public</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-on-primary-container mb-md">Quick Links</h4>
+<ul class="space-y-sm">
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Visit Showroom</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Certified Pre-owned</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Festival Offers</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Value Your Exchange</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-primary-container mb-md">Legal &amp; Support</h4>
+<ul class="space-y-sm">
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Terms of Service</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Secure Payments</a></li>
+<li class=""><a class="text-on-primary-container/80 text-body-md hover:translate-x-1 transition-transform inline-block" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-on-primary-container mb-md">Newsletter</h4>
+<p class="text-on-primary-container/70 text-caption mb-md">Get the latest inventory updates and exchange bonuses directly to your inbox.</p>
+<div class="flex flex-col gap-sm">
+<input class="bg-on-primary-container/5 border border-on-primary-container/20 rounded-lg px-md py-xs text-white placeholder:text-on-primary-container/40 focus:outline-none focus:ring-1 focus:ring-secondary transition-all" placeholder="Email address" type="email"/>
+<button class="bg-secondary text-white font-bold py-xs rounded-lg hover:opacity-90 transition-all">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="border-t border-on-primary-container/10 px-margin-mobile md:px-margin-desktop py-md max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-sm">
+<span class="text-caption text-on-primary-container/60">© 2024 Gupta Enterprises. All Rights Reserved. All cars verified by Registration Number.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-primary-container/40">contactless</span>
+<span class="material-symbols-outlined text-on-primary-container/40">credit_score</span>
+<span class="material-symbols-outlined text-on-primary-container/40">security</span>
+</div>
+</div>
+</footer>
+
+</body></html>

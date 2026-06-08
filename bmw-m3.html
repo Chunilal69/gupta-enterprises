@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .scroll-animate {
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#0051d5",
+                        "tertiary-container": "#341100",
+                        "on-surface-variant": "#45464d",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#783200",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "surface": "#f8f9ff",
+                        "surface-tint": "#565e74",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#d95f00",
+                        "on-secondary-container": "#fefcff",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-container": "#7c839b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#316bf3",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#000000",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "outline": "#76777d",
+                        "inverse-surface": "#213145",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#ffb690",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "inverse-primary": "#bec6e0",
+                        "on-surface": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#00174b",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "sm": "16px",
+                        "margin-desktop": "48px",
+                        "xs": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- Top Navigation Bar -->
+<nav class="docked full-width top-0 sticky z-50 shadow-sm bg-surface dark:bg-surface-container-lowest h-20 flex items-center">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto h-full">
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-on-surface hover:opacity-90" href="index.html">Gupta Enterprises</a>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="browse.html">Browse Cars</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="exchange.html">Exchange Your Car</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="#">Special Offers</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="hidden lg:block bg-secondary text-white px-md py-2 rounded-lg font-label-md hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md" onclick="window.location.href='exchange.html'">Value Your Trade-In</button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Breadcrumbs & Header -->
+<div class="mb-lg scroll-animate">
+<nav class="flex items-center gap-xs text-on-primary-container mb-xs font-caption">
+<a class="hover:text-secondary" href="browse.html">Inventory</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-secondary" href="#">BMW</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">2022 M3 Competition</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">2022 BMW M3 Competition</h1>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-secondary text-[12px]">SEDAN</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full font-label-md text-secondary text-[12px]">XDRIVE</span>
+<span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-label-md text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                            Hot Deal
+                        </span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-secondary">₹1.45 Crore</p>
+<p class="font-body-md text-on-surface-variant">Est. ₹2.15 Lakh/mo</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Gallery & Details -->
+<div class="lg:col-span-8 space-y-lg">
+<!-- 1. Image Gallery -->
+<section class="space-y-sm scroll-animate">
+<div class="aspect-[16/9] w-full overflow-hidden rounded-xl shadow-md bg-outline-variant relative group">
+<img alt="2022 BMW M3 Competition" class="w-full h-full object-cover transform transition-all duration-300 group-hover:scale-105" data-alt="A high-performance 2022 BMW M3 Competition in Isle of Man Green metallic finish, parked on a clean architectural concrete plaza. The late afternoon sun creates dramatic shadows that highlight the car's aggressive aerodynamic lines and quad exhaust. The overall mood is luxurious and high-stakes, shot with a professional automotive photography style using soft daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt3USmvTM6IjsOle3xIOCwfdT4J4jERzHPpJItyCsoqe2PoTu0mwuKxhPH5DMH_KFWWLEZWem5m7EBDkCp0VAO7QoaZwUgVucwTlDx2JJhn-ogILELiKhjPetoQurVfAwJJ0R_b-NtVkLR--VuNv-dAUA991-0b7AihR_OWkkvZBfgWtZ5kbGj-jO7MLLr-hXC09OrgwqOf_mlxSaJbBqW291NQg5Xm3CJ8EBMnI-4rOmYpKJY8UrIljll1CwsKp9dJTJrz_lz0Ik"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-md">
+<button class="bg-white/90 glass-effect p-2 rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary">fullscreen</span>
+</button>
+</div>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-2 custom-scrollbar">
+<div class="flex-shrink-0 w-24 md:w-32 aspect-square rounded-lg overflow-hidden border-2 border-secondary cursor-pointer">
+<img alt="Angle 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYMjCkmgXt7ZpuWm4MdRjcDCWbSC8HZAPUdcLNCO8MsNbzgnOUAzLXrwkKCe-qmpgu8wBFfa5bPwuaY0mcIQ3sV5DoMAPZmqsf_31KrJ9E0poR4o93EV-9BKpgUdJNFt7IohtbrIeN6NAf43ds6W7YrFd7FH815-Wfc14gjXUks1BG4Fdgx7jM-ijAw-SaFiKJ40Ix6k4fCnICaWu3IXHuSy4P4sQRuxmTC2HWTML7wnGk87SnQ3fwsA55pDnIq8szT9s2D-0GcWo"/>
+</div>
+<div class="flex-shrink-0 w-24 md:w-32 aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-outline cursor-pointer transition-colors">
+<img alt="Interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHNbhwc07XFbss_7wVefdXa3bh-_tA3YvCAGZV2tKn2N2ldhjg-Em7Q_guqgFnnB3Fjh4QZqFe0spPJm0Uu8FVYTAFqFNcefyWf_ArBDJ3RUCWT6LvyOYrUtr5Q8ehB2_RaYS5I3XGgni4dXyipkps5EyU6WnUieer236yuuUJy54AewADvZncq_LgmoOrjAFxuYyhTjZy_seadhgutnXGhLsZReYFDNATINsn7Mnh9HIwm989vOesJbKJwceF8YUc5T_PMcAzY00"/>
+</div>
+<div class="flex-shrink-0 w-24 md:w-32 aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-outline cursor-pointer transition-colors">
+<img alt="Wheel Detail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1uPsOPfXw6NmxgxJwLEERwbGWXcdwlBEJJmmwtRvXKNd99DL4a5Rol6elSF2pyox70zoOa3ICZKShDxqJfVhu1Hw9EFp1-WS5tGATVXrg7GFplk5LWVuZlKSSM8kSEImPmrE2-sNxUbDR1Yy9snIXLimoIUIDKfbZqpXd-StZeNUZrS6E-XIwEds7r9aWO4pu4vr4Fa2sw2TmKScknKPcCoc2ezpLDtg1QRky19JRvilI9mAatlhpmHsBlKlitImr1tyKShpFwSo"/>
+</div>
+<div class="flex-shrink-0 w-24 md:w-32 aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-outline cursor-pointer transition-colors">
+<img alt="Rear Angle" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk7csEk-0EqH1cq3x2sHIh-Lum2PEOK204GiFjO7vP26iq6r-e-wchnJc_hGWFqU18rNKn5fOGoWKWCBpsvEaQLqSXcPlVJyaRxh1rTpVdw2IwoaQrJRbkfUFwrzVf12vMdnoODdyX-cMC_Xyq60EKB7DLpaZNEhAP0SnGNJW8UNr9deScfzeziIsZqGIM-qejoED6vDv8pDpTNpRZVF5wWS2gR73sU0wivrFTJVScdTeewefIAARsnr_QU2DtSw4GDmgtnxoWEos"/>
+</div>
+<div class="flex-shrink-0 w-24 md:w-32 aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-outline cursor-pointer relative">
+<img alt="More Photos" class="w-full h-full object-cover brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwi51GhxZAUHUXsTzy_fH8M-1k1dUIjO4gDeP9Ez9WYu44GbW2KQRtNNFKCwKXONYumG0Lo1e13tPc8HWJrbgQMKyJEiIxEYfUdNhKc9yFbXWEG8VOAfjYvvhfTU13cCqS0sYCp0FFDyLvz-JUcAoEwtE9A6tfIMeJaFnmlRqyhZiW7BpMZH1pAA9RVtYHDNPRd2aoa5BHa3QTsCLYgOYK4iJ5d0XKA6LchqbwIfnWligluVEp6jBGoCuFqrFk-YThNdUDk-wQM34"/>
+<div class="absolute inset-0 flex items-center justify-center text-white font-label-md">+12</div>
+</div>
+</div>
+</section>
+<!-- 2. Vital Stats -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-md p-lg bg-white rounded-xl shadow-sm border border-outline-variant/30 scroll-animate">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Mileage</p>
+<p class="font-headline-md text-primary">12,450 km</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">gas_meter</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Fuel Type</p>
+<p class="font-headline-md text-primary">Petrol</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">settings_input_component</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Transmission</p>
+<p class="font-headline-md text-primary">Automatic</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Exterior</p>
+<p class="font-headline-md text-primary">Isle of Man Green</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">airline_seat_recline_extra</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Interior</p>
+<p class="font-headline-md text-primary">Kyalami Orange</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div>
+<p class="text-[12px] font-label-md text-on-primary-container uppercase">Reg. Year</p>
+<p class="font-headline-md text-primary">2022</p>
+</div>
+</div>
+</section>
+<!-- 4. Vehicle Description & Features -->
+<section class="space-y-md scroll-animate">
+<div class="border-b border-outline-variant pb-2 flex gap-lg">
+<button class="font-label-md text-secondary border-b-2 border-secondary pb-2">Description</button>
+<button class="font-label-md text-on-surface-variant hover:text-secondary transition-colors pb-2">Technical Specs</button>
+<button class="font-label-md text-on-surface-variant hover:text-secondary transition-colors pb-2">History Report</button>
+</div>
+<div class="space-y-md">
+<p class="font-body-lg text-on-surface leading-relaxed">
+                            Experience the pinnacle of BMW engineering with this 2022 M3 Competition. Featuring the legendary 3.0L BMW M TwinPower Turbo inline 6-cylinder engine delivering 503 hp. This xDrive model ensures breathtaking acceleration and confidence on Indian roads. Finished in the iconic Isle of Man Green metallic with high-contrast Kyalami Orange carbon bucket seats.
+                        </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md pt-md">
+<div class="space-y-sm">
+<h3 class="font-headline-md text-primary">Premium Features</h3>
+<ul class="space-y-2">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> M Carbon Exterior Package</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Harman Kardon Surround Sound</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Fuel Efficiency: 9.7 km/l</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Executive Package</li>
+</ul>
+</div>
+<div class="space-y-sm">
+<h3 class="font-headline-md text-primary">Vehicle History</h3>
+<div class="bg-surface-container-low p-md rounded-lg space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Owners</span>
+<span class="font-label-md">1 Single Owner</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Accidents</span>
+<span class="font-label-md text-green-600">None Reported</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Service History</span>
+<span class="font-label-md">Maintained @ BMW India</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-4 space-y-md">
+<!-- 5. Action Buttons -->
+<div class="bg-white p-lg rounded-xl shadow-lg border border-outline-variant/30 space-y-md scroll-animate">
+<button onclick="bookTestDrive()" class="w-full bg-secondary text-white py-4 rounded-lg font-headline-md shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_month</span>
+                        Book a Test Drive
+                    </button>
+<button onclick="window.location.href='exchange.html'" class="w-full bg-white border-2 border-secondary text-secondary py-4 rounded-lg font-headline-md hover:bg-secondary/5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">payments</span>
+                        Instant Exchange Quote
+                    </button>
+<div class="pt-sm flex items-center justify-center gap-lg">
+<button class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-secondary hover:scale-105 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined">share</span>
+<span class="text-[11px] font-label-md">SHARE</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-secondary hover:scale-105 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[11px] font-label-md">SAVE</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center gap-1 hover:text-secondary hover:scale-105 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="text-[11px] font-label-md">COMPARE</span>
+</button>
+</div>
+</div>
+<!-- 3. 'Exchange & Save' Widget -->
+<div class="bg-primary-container p-lg rounded-xl shadow-sm border border-white/10 text-white relative overflow-hidden group scroll-animate">
+<!-- Decor background -->
+<div class="absolute -right-8 -bottom-8 opacity-10 transform group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[160px]">sync_alt</span>
+</div>
+<div class="relative z-10 space-y-md">
+<div class="space-y-1">
+<h3 class="font-headline-md">Exchange &amp; Save</h3>
+<p class="text-on-primary-container text-[14px]">Get an instant credit towards this BMW when you trade in your current vehicle.</p>
+</div>
+<div class="space-y-sm">
+<div class="space-y-xs">
+<label class="text-[12px] font-label-md text-on-primary-container uppercase">Your Vehicle Registration Number</label>
+<input class="w-full bg-white/10 border border-white/20 rounded-lg py-3 px-4 text-white placeholder-white/40 focus:outline-none focus:border-secondary transition-colors" placeholder="e.g. MH 01 AB 1234" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-[12px] font-label-md text-on-primary-container uppercase">Current Kilometers</label>
+<input class="w-full bg-white/10 border border-white/20 rounded-lg py-3 px-4 text-white placeholder-white/40 focus:outline-none focus:border-secondary transition-colors" placeholder="Estimated km driven" type="number"/>
+</div>
+<button onclick="window.location.href='exchange.html'" class="w-full bg-[#ff7b2b] text-white py-3 rounded-lg font-label-md hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-md">
+                                Calculate My Discount
+                            </button>
+</div>
+<div class="pt-sm border-t border-white/10 text-[12px] text-on-primary-container italic">
+                            *Typical users save between ₹3 Lakh - ₹10 Lakh using our exchange program.
+                        </div>
+</div>
+</div>
+<!-- Contact Agent -->
+<div class="bg-surface-container p-lg rounded-xl border border-outline-variant/30 scroll-animate">
+<div class="flex items-center gap-md mb-md">
+<div class="w-14 h-14 rounded-full overflow-hidden">
+<img alt="Agent Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a male luxury automotive sales consultant in a sharp charcoal suit, smiling confidently. High-end showroom setting with soft bokeh background and warm studio lighting. Representing trust and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATibD9HlybuwEurj3M0Od9-v4uflh58F6LMVv4TJv8CXQ02EJbI-NLDx0xKIEgMOyUhAT8a5OMcpGdw6sZJfrPWWofg9N1JrWGHuwhr0gmvBc_jcgpt6rxjsNFhR_RU7f1R3omG45oMpcaqr3dC3Y1j49osSUtrvO1M-fDpWq6GuL3f7b0bvLtYBoiNM04Jm4QeFE9lBOX2rmKzfX_ooQ1DqC48qA0GDLHSfqUIwa75ALqq9TsgT0YEUyVnhTi5IwzuJEF2yhbtf0"/>
+</div>
+<div>
+<p class="font-label-md text-primary">Arjun Mehta</p>
+<p class="text-[12px] text-on-surface-variant">M-Performance Specialist</p>
+</div>
+</div>
+<button class="w-full bg-white border border-outline text-primary py-3 rounded-lg font-label-md hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+                        Chat with Specialist
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-xl bg-primary-container dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-margin-mobile md:px-margin-desktop py-xl max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-headline-md font-headline-md text-on-primary-container mb-md">Gupta Enterprises</div>
+<p class="text-body-md text-on-primary-container opacity-70">Your trusted local partner for premium pre-owned cars and instant exchange in New Delhi.</p>
+</div>
+<div>
+<h4 class="font-label-md text-secondary-fixed dark:text-secondary mb-md uppercase tracking-wider">Inventory</h4>
+<ul class="space-y-sm text-on-primary-container dark:text-on-surface-variant font-body-md">
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Certified Pre-owned</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">New Arrivals</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Luxury Collection</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Sell Your Car</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-secondary-fixed dark:text-secondary mb-md uppercase tracking-wider">Company</h4>
+<ul class="space-y-sm text-on-primary-container dark:text-on-surface-variant font-body-md">
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Visit Showroom</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Privacy Policy</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Terms of Service</a></li>
+<li class=""><a class="hover:underline transition-all hover:translate-x-1 inline-block" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-secondary-fixed dark:text-secondary mb-md uppercase tracking-wider">Secure Payments</h4>
+<div class="flex gap-sm opacity-60">
+<span class="material-symbols-outlined text-[32px] text-on-primary-container">credit_card</span>
+<span class="material-symbols-outlined text-[32px] text-on-primary-container">account_balance_wallet</span>
+<span class="material-symbols-outlined text-[32px] text-on-primary-container">shield</span>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-md border-t border-white/5">
+<p class="text-body-md text-on-primary-container opacity-50 text-center">© 2024 Gupta Enterprises. All Rights Reserved.</p>
+</div>
+</footer>
+<script>
+        function bookTestDrive() {
+            alert("Test Drive Booked Successfully for 2022 BMW M3 Competition!\n\nOur Specialist, Arjun Mehta, will call you shortly on your registered number.");
+        }
+
+        // Simple micro-interaction for thumbnail switching
+        const thumbnails = document.querySelectorAll('.flex-shrink-0.cursor-pointer');
+        const mainImage = document.querySelector('img[data-alt*="BMW M3"]');
+
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                // Remove active border from all
+                thumbnails.forEach(t => t.classList.remove('border-secondary'));
+                thumbnails.forEach(t => t.classList.add('border-transparent'));
+                
+                // Add to clicked
+                thumb.classList.add('border-secondary');
+                thumb.classList.remove('border-transparent');
+                
+                // Update main image source (mock)
+                const newSrc = thumb.querySelector('img').src.split('?')[0] + '?q=80&w=2000';
+                mainImage.style.opacity = '0.1';
+                setTimeout(() => {
+                    mainImage.src = newSrc;
+                    mainImage.style.opacity = '1';
+                }, 150);
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        window.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-8');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>

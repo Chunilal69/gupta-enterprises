@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gupta Enterprises | Premium Car Resale &amp; Exchange India</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#0051d5",
+                    "tertiary-container": "#341100",
+                    "on-surface-variant": "#45464d",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#783200",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "surface": "#f8f9ff",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-container": "#d95f00",
+                    "on-secondary-container": "#fefcff",
+                    "background": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-container": "#7c839b",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#341100",
+                    "tertiary-fixed": "#ffdbca",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-container": "#316bf3",
+                    "surface-container-high": "#dce9ff",
+                    "surface-dim": "#cbdbf5",
+                    "primary": "#000000",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-background": "#0b1c30",
+                    "outline": "#76777d",
+                    "inverse-surface": "#213145",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb690",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "tertiary": "#000000",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "inverse-primary": "#bec6e0",
+                    "on-surface": "#0b1c30",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#00174b",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "sm": "16px",
+                    "margin-desktop": "48px",
+                    "xs": "8px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        html {
+            scroll-behavior: smooth;
+        }
+        .scroll-animate {
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(248, 249, 255, 0) 0%, rgba(248, 249, 255, 1) 100%);
+        }
+        .luxury-shadow {
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+        }
+        .btn-shadow {
+            box-shadow: 0 4px 0 0 rgba(0, 81, 213, 0.2);
+        }
+        .car-card-hover {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+        }
+        .car-card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-container-lowest shadow-sm docked full-width top-0 sticky z-50 h-20">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto h-full">
+<a href="index.html" class="text-headline-md font-headline-md font-bold text-primary dark:text-on-surface hover:opacity-90">Gupta Enterprises</a>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="browse.html">Browse Cars</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="exchange.html">Exchange Your Car</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="#">Special Offers</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-md">
+<button onclick="window.location.href='exchange.html'" class="hidden lg:block font-label-md text-label-md bg-secondary text-white px-md py-xs rounded-lg luxury-shadow btn-shadow hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] transition-all duration-300">
+                    Value Your Exchange
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex flex-col justify-end overflow-hidden">
+<div class="absolute inset-0 -z-10">
+<img class="w-full h-full object-cover" data-alt="A side-profile high-resolution photograph of a sleek electric sports car finished in a deep midnight blue metallic paint. The car is parked in a minimalist, architectural concrete courtyard with dramatic evening shadows and soft amber horizon lighting. The atmosphere is sophisticated and premium, emphasizing precision engineering and modern luxury aesthetics with high-contrast surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF5dRhFMlhXBWLmyZPxOLP3vJ_bsyim5Y0VPrW99Fu-od6tZinRrKKbxMMIeB22v1NBAKUAAsmtYWqCjIYm-gZA76zn9yEiQeQXluxuKhU2J6j4a7ucw4sdmPbuqzjYKw-gbRgdvoVnFvd8D00LuWKcYrt2F0G0z8mOhkxsdRo_H3-dUvLJR061rBEsHetzSUAR5Cn3n7Z1g9UNeY3cqaPggwH_mgi0OG3pO0EETEL_XrD9veJqai8hANwYs40F29bk6AohoZbJw0"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop w-full pb-xl">
+<div class="max-w-2xl scroll-animate">
+<h1 class="font-headline-xl text-headline-xl mb-md leading-tight text-primary">
+                    Upgrade Your Drive Today.<br/>
+<span class="text-secondary">Instant Exchange &amp; Resale.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-lg">
+                    Experience the precision of modern automotive exchange. Get top market value for your vehicle and drive away in your next dream car within hours.
+                </p>
+<!-- Search Bar Component -->
+<div class="bg-white p-base rounded-xl luxury-shadow flex flex-col md:flex-row gap-base md:items-center">
+<div class="flex-1 px-md py-sm">
+<label class="block font-caption text-caption text-outline mb-1">Make</label>
+<select class="w-full border-none p-0 focus:ring-0 font-label-md text-label-md bg-transparent">
+<option>Any Make</option>
+<option>Maruti Suzuki</option>
+<option>Hyundai</option>
+<option>Tata Motors</option>
+<option>Mahindra</option>
+<option>Toyota</option>
+<option>Kia</option>
+<option>BMW</option>
+</select>
+</div>
+<div class="w-px h-8 bg-outline-variant hidden md:block"></div>
+<div class="flex-1 px-md py-sm">
+<label class="block font-caption text-caption text-outline mb-1">Model</label>
+<input class="w-full border-none p-0 focus:ring-0 font-label-md text-label-md placeholder:text-outline-variant" placeholder="e.g. Harrier, Creta" type="text"/>
+</div>
+<div class="w-px h-8 bg-outline-variant hidden md:block"></div>
+<div class="flex-1 px-md py-sm">
+<label class="block font-caption text-caption text-outline mb-1">Year Range</label>
+<select class="w-full border-none p-0 focus:ring-0 font-label-md text-label-md bg-transparent">
+<option>2020 - 2024</option>
+<option>2015 - 2019</option>
+<option>Before 2015</option>
+</select>
+</div>
+<button onclick="window.location.href='browse.html'" class="bg-secondary text-on-secondary px-xl py-md rounded-lg font-label-md text-label-md hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 flex items-center justify-center gap-xs shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+                        Find My Car
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Signals Section -->
+<section class="bg-surface-container-low py-lg">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-md scroll-animate">
+<div class="flex items-center gap-md group">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Certified Pre-owned</h3>
+<p class="font-body-md text-body-md text-on-primary-container">Excellence guaranteed by our experts.</p>
+</div>
+</div>
+<div class="flex items-center gap-md group">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">150-Point Inspection</h3>
+<p class="font-body-md text-body-md text-on-primary-container">Rigorous checks for every vehicle.</p>
+</div>
+</div>
+<div class="flex items-center gap-md group">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Pan-India Delivery</h3>
+<p class="font-body-md text-body-md text-on-primary-container">We come to you, anywhere across India.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Exchange Promo Section -->
+<section class="py-xl bg-white">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center scroll-animate">
+<div class="relative rounded-xl overflow-hidden aspect-video luxury-shadow">
+<img class="w-full h-full object-cover" data-alt="A high-key wide shot of a modern, glass-walled car dealership interior during the golden hour. A clean, white electric sedan is center-stage, reflecting soft orange sunlight. The scene includes a contemporary customer lounge area with designer furniture and lush green plants, communicating a feeling of transparency, comfort, and premium professional service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeVdH0ecvsO_z2SNOl6T60T964AR9Fa8xFddZFnTZaSQkw5B-hJCw5V_7t-7EWVvrmrireLg9HMnuwaRpMd_XyC3bTPQyDmdpe8zzhgzUpz38VTlwiRRa3h5e1pVswgBffBqtNpYJ-V0_V34DRn3RgJJfvAE4FXTd-4MqaiYa_NoAgsdrapB4gLyxb_hW4LD91Vt_9akZQ9Y1m8P3TJqq7fJ6mbVkwJw4zunmqV_lHKHXJmSo5pKaONbb7HMGl-rRrmB-CX2OBUrw"/>
+<div class="absolute top-md left-md bg-secondary text-white px-md py-xs rounded-lg font-label-md text-label-md luxury-shadow">
+                        Exclusive Offer
+                    </div>
+</div>
+<div class="space-y-md">
+<h2 class="font-headline-xl text-headline-xl text-primary leading-tight">Why Exchange?</h2>
+<div class="space-y-sm">
+<div class="p-md border border-outline-variant rounded-xl hover:border-secondary transition-all cursor-default group">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-base group-hover:text-secondary transition-colors">Top Price for Your Old Car</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Our valuation algorithm uses real-time market data in India to ensure you get the absolute maximum price for your current vehicle.</p>
+</div>
+<div class="p-md border border-outline-variant rounded-xl hover:border-secondary transition-all cursor-default group">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-base group-hover:text-secondary transition-colors">Instant Discounts on New Arrivals</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Exchange and save simultaneously. Get exclusive inventory discounts that are only available for our exchange customers.</p>
+</div>
+</div>
+<button onclick="window.location.href='exchange.html'" class="inline-flex items-center gap-xs font-label-md text-label-md text-white bg-primary px-xl py-md rounded-lg luxury-shadow hover:bg-on-surface-variant hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 shadow-md">
+                        Learn More About Exchange
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Inventory -->
+<section class="py-xl bg-surface">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-lg scroll-animate">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Featured Inventory</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Hand-picked premium arrivals ready for immediate exchange.</p>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:underline hover:text-secondary-container transition-colors duration-300" href="browse.html">View All Inventory</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md scroll-animate">
+<!-- Car Card 1 -->
+<div onclick="window.location.href='details.html?id=bmw-m3-2022'" class="bg-white rounded-xl luxury-shadow overflow-hidden group cursor-pointer hover:border-secondary border border-transparent car-card-hover transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-performance 2022 BMW M3 Competition in Isle of Man Green metallic finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt3USmvTM6IjsOle3xIOCwfdT4J4jERzHPpJItyCsoqe2PoTu0mwuKxhPH5DMH_KFWWLEZWem5m7EBDkCp0VAO7QoaZwUgVucwTlDx2JJhn-ogILELiKhjPetoQurVfAwJJ0R_b-NtVkLR--VuNv-dAUA991-0b7AihR_OWkkvZBfgWtZ5kbGj-jO7MLLr-hXC09OrgwqOf_mlxSaJbBqW291NQg5Xm3CJ8EBMnI-4rOmYpKJY8UrIljll1CwsKp9dJTJrz_lz0Ik"/>
+<span class="absolute top-sm right-sm bg-tertiary-fixed text-on-tertiary-container px-sm py-1 rounded font-caption text-caption uppercase tracking-wider">Hot Deal</span>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface truncate">2022 BMW M3 Competition</h4>
+<div class="flex gap-xs my-sm">
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">12,450 km</span>
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">Automatic</span>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-headline-md text-headline-md text-secondary">₹1.45 Crore</span>
+<button class="bg-primary text-white p-xs rounded-lg hover:bg-secondary active:scale-90 hover:scale-105 transition-all duration-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Car Card 2 -->
+<div onclick="window.location.href='details.html?id=tata-harrier-2023'" class="bg-white rounded-xl luxury-shadow overflow-hidden group cursor-pointer hover:border-secondary border border-transparent car-card-hover transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious white SUV parked in front of a modern glass facade. The lighting is diffused and professional, highlighting the car's clean lines and premium finish. The overall mood is upscale and high-status, perfect for a luxury automotive resale platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRAsZWP40JSYBP2noTcCx0SMkZH2QhLfVHhlYCyCs3myyGzFwIVbyI4xKQAcTKkCT_nEBVHYww8PigOblSK2qbM7oDJ25oCr-5TqaJECJTI3AfNspYvSgMov5WNf2xZauNqGocEcaAlifiyoW5TKKw5aBDOnsWOMk3db7NaUrvhM9wTC9bJNtHU_rYSB7_Nfe-sLnYo-iY7lU2qZz-J__MuikVhUj6jO9dNzBip1Dt8Eqj30I7EHY39GbXP4X6vofuk1YAPaL8G8o"/>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface truncate">2023 Tata Harrier Fearless+</h4>
+<div class="flex gap-xs my-sm">
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">8,100 km</span>
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">Diesel</span>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-headline-md text-headline-md text-secondary">₹24.50 Lakh</span>
+<button class="bg-primary text-white p-xs rounded-lg hover:bg-secondary active:scale-90 hover:scale-105 transition-all duration-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Car Card 3 -->
+<div onclick="window.location.href='details.html?id=mahindra-xuv400-2024'" class="bg-white rounded-xl luxury-shadow overflow-hidden group cursor-pointer hover:border-secondary border border-transparent car-card-hover transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern red electric coupe in a futuristic showroom with neon accent lighting. The car's metallic paint sparkles under cold white spotlights, creating a sharp, high-tech appearance. The focus is on the innovative design and performance aspects of the vehicle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL5sI-nSOelF2dU0akCaT-hxVgdIvnN3hZTMXGq9Nwl8fcZsO6UZEGPZWntTlUWG5Rgxw6laCW47J0tNjK35L0xQF59E9wEeX_-dBWA9JEl9-X3E556CnCG_kIQKufrW7aHh_NngsFspsa29czLZR8d2iDp_Mi0fzfmBKezFeOst2WzUUxtk0ldqIs15mCOEs8TwXATG3_ej5g5xy-3OT0zpmsRMtz18gYCRRhqxa7C241o38ud2B167JMuYjI0QnOBa2wq83eMDc"/>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface truncate">2024 Mahindra XUV400 EL</h4>
+<div class="flex gap-xs my-sm">
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">2,200 km</span>
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">Electric</span>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-headline-md text-headline-md text-secondary">₹18.90 Lakh</span>
+<button class="bg-primary text-white p-xs rounded-lg hover:bg-secondary active:scale-90 hover:scale-105 transition-all duration-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Car Card 4 -->
+<div onclick="window.location.href='details.html?id=toyota-fortuner-2021'" class="bg-white rounded-xl luxury-shadow overflow-hidden group cursor-pointer hover:border-secondary border border-transparent car-card-hover transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A classic silver high-end sports car captured during an overcast day, giving the metal a beautiful matte sheen. The composition is artistic and minimalist, focusing on the craftsmanship and iconic silhouette of the vehicle. The mood is timeless and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Fma5eydndoc75_Y8Bw3MqpuGFb7VmxKYiZi9ByHVOFGrBvEFDvpARF3_cOKOg_AegA3FxF9dc3Yat_0qlmqwIeRqt61fTp-48tniib5JLccxXuL98gzkPvwb56Bcf76QOO2ShCCN3vFPMNAjCkFURp24FTGvTBW_Pem9FmoEJAxoY5VQ1nonP0d9GqC7Lt3uqxZ2w_JshK4If85pcEGXmIuSF0L4xoHUpTlM-s_lAZKyupDxSRo3bKcDdY249XcS4IZocesSX3Y"/>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface truncate">2021 Toyota Fortuner Legender</h4>
+<div class="flex gap-xs my-sm">
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">31,500 km</span>
+<span class="bg-surface-container-low text-on-primary-container px-sm py-1 rounded-full font-caption text-caption">Automatic</span>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-headline-md text-headline-md text-secondary">₹42.00 Lakh</span>
+<button class="bg-primary text-white p-xs rounded-lg hover:bg-secondary active:scale-90 hover:scale-105 transition-all duration-300">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-surface-container-lowest border-t border-outline-variant w-full mt-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md px-margin-mobile md:px-margin-desktop py-xl max-w-7xl mx-auto">
+<div class="space-y-md">
+<div class="text-headline-md font-headline-md text-white">Gupta Enterprises</div>
+<p class="font-body-md text-body-md text-on-primary-container">Your trusted local partner for premium pre-owned cars and instant exchange in New Delhi. Every vehicle undergoes a 150-point inspection.</p>
+<p class="font-caption text-caption text-on-primary-container mt-2">GSTIN: 07AAGCG1234F1Z5</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="font-label-md text-label-md text-white uppercase tracking-wider mb-xs">Services</h5>
+<a class="font-body-md text-body-md text-on-primary-container hover:underline transition-all hover:translate-x-1 transition-transform" href="exchange.html">Exchange Center</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:underline transition-all hover:translate-x-1 transition-transform" href="exchange.html">Instant Valuation</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:underline transition-all hover:translate-x-1 transition-transform" href="#">Financing Options (EMI)</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:underline transition-all hover:translate-x-1 transition-transform" href="browse.html">Certified Pre-owned</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="font-label-md text-label-md text-white uppercase tracking-wider mb-xs">Contact Us</h5>
+<p class="font-body-md text-body-md text-on-primary-container">Ring Road, Lajpat Nagar, New Delhi</p>
+<p class="font-body-md text-body-md text-on-primary-container">Hours: Mon - Sun, 9:30 AM - 8:00 PM</p>
+<p class="font-body-md text-body-md text-on-primary-container">Phone: +91 98765 43210</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h5 class="font-label-md text-label-md text-white uppercase tracking-wider mb-xs">Stay Updated</h5>
+<p class="font-body-md text-body-md text-on-primary-container">Join our newsletter for fresh inventory alerts.</p>
+<div class="flex gap-base mt-sm">
+<input class="bg-white/10 border-none rounded-lg p-xs text-white placeholder:text-on-primary-container focus:ring-secondary w-full" placeholder="Email" type="email"/>
+<button class="bg-secondary text-white p-xs rounded-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-md border-t border-white/10 text-center">
+<p class="font-body-md text-body-md text-on-primary-container">© 2024 Gupta Enterprises Private Limited. All Rights Reserved.</p>
+</div>
+</footer>
+<!-- FAB for Quick Trade -->
+<button onclick="window.location.href='exchange.html'" class="fixed bottom-lg right-lg bg-secondary text-on-secondary px-lg py-md rounded-full luxury-shadow btn-shadow flex items-center gap-sm group hover:scale-[1.05] active:scale-95 transition-all duration-300 z-[100] cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<span class="font-label-md text-label-md">Instant Quote</span>
+</button>
+<script>
+        // Micro-interaction for search focus
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.closest('div').classList.add('bg-surface-container-low');
+            });
+            input.addEventListener('blur', () => {
+                input.closest('div').classList.remove('bg-surface-container-low');
+            });
+        });
+
+        // Sticky nav shadow on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (nav) {
+                if (window.scrollY > 20) {
+                    nav.classList.add('shadow-md');
+                } else {
+                    nav.classList.remove('shadow-md');
+                }
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        window.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-8');
+                observer.observe(el);
+            });
+        });
+    </script>
+</body></html>
